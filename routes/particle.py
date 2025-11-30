@@ -104,7 +104,7 @@ def particle_pdf_report(filter_type: str, db: Session = Depends(get_db)):
         safe = sum(v <= U for v in vals) if U is not None else len(vals)
         crit = sum(v > U for v in vals) if U is not None else 0
         raw_graphs[f"donut_{f}"] = generate_donut_plot(safe, crit, f.upper())
-        raw_graphs[f"line_{f}"]  = generate_line_plot(times_dt, vals, f.upper())
+        raw_graphs[f"line_{f}"]  = generate_line_plot(times_dt, vals,y_label=f"µg/m³", title_label=f.upper())
 
     for f1, f2 in JOINT_PAIRS:
         key = f"{f1}_AND_{f2}"
@@ -112,7 +112,7 @@ def particle_pdf_report(filter_type: str, db: Session = Depends(get_db)):
         count = sum(vals)
         safe = len(vals) - count
         raw_graphs[f"donut_{key}"] = generate_donut_plot(safe, count, f"{f1.upper()} & {f2.upper()}")
-        raw_graphs[f"line_{key}"]  = generate_line_plot(times_dt, vals, f"{f1.upper()} & {f2.upper()}")
+        raw_graphs[f"line_{key}"]  = generate_line_plot(times_dt, vals, y_label="µg/m³", title_label=f"{f1.upper()} & {f2.upper()}")
 
     pdf_bytes = build_pdf_report(
         "Particle",

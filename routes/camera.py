@@ -59,7 +59,7 @@ def camera_pdf_report(filter_type: str, db: Session = Depends(get_db)):
     safe = sum(v <= thresholds['latency_ms'] for v in vals)
     crit = sum(v > thresholds['latency_ms'] for v in vals)
     graphs["donut_latency_ms"] = generate_donut_plot(safe, crit, "Latencia")
-    graphs["line_latency_ms"]  = generate_line_plot(times, vals, "Latencia")
+    graphs["line_latency_ms"]  = generate_line_plot(times, vals, y_label=f"Latencia (ms)", title_label="Cámara")
 
     pdf_bytes = build_pdf_report("Cámara", label, stats, risk, graphs)
     return StreamingResponse(

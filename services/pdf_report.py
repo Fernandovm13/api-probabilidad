@@ -43,12 +43,13 @@ def generate_donut_plot(safe_count: int, crit_count: int, field_label: str):
     buf.seek(0)
     return buf
 
-def generate_line_plot(timestamps, values, field_label: str):
+def generate_line_plot(timestamps, values, y_label:str, title_label:str=None):
     fig, ax = plt.subplots(figsize=(8,3))
     ax.plot(timestamps, values, marker='o', linestyle='-', alpha=0.8)
-    ax.set_title(f"Evolución {field_label}", fontsize=12)
+    t = title_label or y_label
+    ax.set_title(f"Evolución {t}", fontsize=12)
     ax.set_xlabel("Fecha / Hora")
-    ax.set_ylabel(field_label)
+    ax.set_ylabel(y_label)
     ax.grid(True, linestyle='--', alpha=0.5)
     ax.xaxis.set_major_locator(mdates.AutoDateLocator())
     ax.xaxis.set_major_formatter(mdates.DateFormatter('%d/%m %H:%M'))
@@ -61,11 +62,6 @@ def generate_line_plot(timestamps, values, field_label: str):
     return buf
 
 def sample_points(points: list[dict], count: int) -> list[dict]:
-    """
-    Toma 'count' puntos equiespaciados de la lista 'points',
-    incluyendo siempre el primer y el último punto.
-    Si hay menos de 'count', devuelve todos.
-    """
     n = len(points)
     if n <= count or count <= 1:
         return points
@@ -139,6 +135,9 @@ def generate_scatter_line_plot(x, y1, y2, label1, label2):
     ax.scatter(x, y2, marker='s', s=30, label=label2)
     ax.set_xlabel("Fecha / Hora")
     ax.legend()
+    ax.xaxis.set_major_locator(mdates.AutoDateLocator())
+    ax.xaxis.set_major_formatter(mdates.DateFormatter('%d/%m %H:%M'))
+    fig.autofmt_xdate(rotation=45, ha='right')
     plt.tight_layout()
     buf = io.BytesIO()
     plt.savefig(buf, format='PNG', bbox_inches='tight')

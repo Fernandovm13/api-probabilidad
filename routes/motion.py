@@ -54,7 +54,7 @@ def motion_pdf_report(filter_type: str, db: Session = Depends(get_db)):
     vals  = [p['intensity'] for p in sampled]
     graphs = {
         "donut_intensity": generate_donut_plot(len(vals), 0, "Intensidad"),
-        "line_intensity": generate_line_plot(times, vals, "Intensidad")
+        "line_intensity": generate_line_plot(times, vals,y_label=f"Intensidad ", title_label="Movimiento")
     }
 
     pdf_bytes = build_pdf_report("Motion", label, stats, risk, graphs)

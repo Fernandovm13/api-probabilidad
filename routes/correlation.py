@@ -104,8 +104,8 @@ def correlation_pdf(filter_type: str, db: Session = Depends(get_db)):
     std_p  = df['photo'].std(ddof=1)
 
     # Gráficas
-    buf_m    = generate_line_plot(df['timestamp'], df['intensity'], "Movimiento")
-    buf_c    = generate_line_plot(df['timestamp'], df['photo'],     "Fotos Cámara")
+    buf_m    = generate_line_plot(df['timestamp'], df['intensity'], title_label="Movimiento", y_label="Intensidad")
+    buf_c    = generate_line_plot(df['timestamp'], df['photo'],     title_label="Fotos Cámara", y_label="Latencia (ms)")
     buf_corr = generate_scatter_line_plot(
         x=df['timestamp'],
         y1=df['intensity'],

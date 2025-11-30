@@ -76,8 +76,7 @@ def gas_pdf_report(filter_type: str, db: Session = Depends(get_db)):
         safe = sum(v <= thresholds[f] for v in vals)
         crit = sum(v > thresholds[f] for v in vals)
         graphs[f'donut_{f}'] = generate_donut_plot(safe, crit, f.upper())
-        graphs[f'line_{f}'] = generate_line_plot(times, vals, f.upper())
-
+        graphs[f'line_{f}'] = generate_line_plot( times, vals, y_label=f"ppm", title_label=f.upper())
     # intentar probabilidad conjunta si hay datos de partículas
     part_recs = get_particle(db, start, end)
     if part_recs:
